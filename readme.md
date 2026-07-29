@@ -1,5 +1,5 @@
 
-```markdown
+
 # Google Sheets to JSON API (Google Apps Script)
 
 สคริปต์ **Google Apps Script** สำหรับแปลงข้อมูลใน Google Sheets ให้กลายเป็น **JSON API** เพื่อให้นำไปดึงใช้งานต่อในเกม (เช่น Godot, Unity) หรือแอปพลิเคชันต่าง ๆ ได้อย่างสะดวกและรวดเร็ว
@@ -22,8 +22,11 @@
 1. เปิด Google Sheets ที่มีข้อมูลของคุณ
 2. ไปที่เมนู **ส่วนขยาย (Extensions)** $\rightarrow$ **Apps Script**
 3. ลบโค้ดเก่าออก แล้ววางโค้ดชุดนี้ลงไป:
+---
 
-```javascript
+### javascript
+``````
+
 function doGet() {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   var data = sheet.getDataRange().getValues();
@@ -45,10 +48,13 @@ function doGet() {
   return ContentService.createTextOutput(JSON.stringify(jsonArray, null, 2))
     .setMimeType(ContentService.MimeType.JSON);
 }
-
-```
+``````
 
 4. กด **บันทึกโครงการ (Save project)** 💾
+
+
+
+
 
 ---
 
@@ -125,10 +131,3 @@ func _on_request_completed(result, response_code, headers, body):
 
 ```
 
-```
-
----
-
-<FollowUp label="อยากให้เพิ่มส่วนสคริปต์แปลงชนิดข้อมูล (เช่น แปลง String เป็น Number อัตโนมัติ) ใน Apps Script ด้วยไหมคะ?" query="ปรับปรุง Google Apps Script ให้แปลงข้อมูลตัวเลข (Number) ใน Google Sheets เป็น Type Number ใน JSON อัตโนมัติ"/>
-
-```
